@@ -53,7 +53,7 @@
     const offsets = motion.matches ? [] : Array.from(activeStages, stage => {
       const bounds = stage.getBoundingClientRect();
       const scale = Math.max(-1, Math.min(1, (bounds.top + bounds.height / 2 - height / 2) / height));
-      return [stage, Math.round(scale * 18)];
+      return [stage, Math.round(scale * 36)];
     });
     progress.style.transform = `scaleX(${ratio})`;
     if (ratio >= .999) endCta?.classList.add('is-visible');
@@ -106,6 +106,7 @@
       row.style.setProperty('--row-delay', `${i * 140}ms`);
     });
     const revealThreshold = 0.28;
+    const revealWindow = {threshold: revealThreshold, rootMargin: '0px 0px -10% 0px'};
     const enter = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting || entry.intersectionRatio < revealThreshold) continue;
@@ -114,7 +115,22 @@
         if (el.matches('.v6-count')) animateCount(el);
         enter.unobserve(el);
       }
-    }, { threshold: revealThreshold, rootMargin: '0px 0px -10% 0px' });
+    }, revealWindow);
+    const replay = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.intersectionRatio >= revealThreshold) entry.target.classList.add('is-visible');
+      }
+    }, revealWindow);
+    const reset = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) entry.target.classList.remove('is-visible');
+      }
+    });
+    document.querySelectorAll('[data-chart], [data-draw], .v6-layers, .v6-pillars, .v6-formula, .v6-steps')
+      .forEach(item => {
+        replay.observe(item);
+        reset.observe(item);
+      });
     const depth = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (entry.isIntersecting) activeStages.add(entry.target);
@@ -122,7 +138,7 @@
       }
       queueScroll();
     });
-    document.querySelectorAll('[data-reveal], .v6-count, [data-chart], [data-compare], [data-draw], [data-strike], [data-pulse], #P13_Contents .v6-depth, .v6-shimmer')
+    document.querySelectorAll('[data-reveal], .v6-count, [data-compare], [data-strike], [data-pulse], #P13_Contents .v6-depth, .v6-shimmer')
       .forEach(item => enter.observe(item));
     stages.forEach(stage => depth.observe(stage));
     if (!motion.matches) document.documentElement.classList.add('v6-enhanced');

@@ -29,7 +29,7 @@
 .v6-enhanced .v6-depth-pin{position:sticky;top:4vh}
 .v6-depth-frame{overflow:hidden;background:#e5ddd0}
 .v6-depth-frame>img{display:block;width:100%;object-fit:cover}
-.v6-enhanced .v6-depth-frame>img{transform:translate3d(0,var(--depth-y,0px),0) scale(1.045)}
+.v6-enhanced .v6-depth-frame>img{transform:translate3d(0,var(--depth-y,0px),0) scale(1.12)}
 .v6 #P06_Solution .v6-depth-frame{background:#1d3c31}
 .v6 #P06_Solution .v6-depth-frame>img{height:100cqw;object-position:50% 61%}
 .v6 #P13_Contents .v6-depth-frame>img{height:112cqw;aspect-ratio:auto;object-position:50% 55%}
