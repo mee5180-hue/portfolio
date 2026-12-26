@@ -53,7 +53,7 @@ body.navy-product-page{--navy-bg:#0a0a0f;--navy-surface:#12121a;--navy-border:#2
  .navy-product-page :is(#detail,main>section){scroll-margin-top:94px}
 }
 
-.navy-gallery{max-width:1200px;margin:0 auto;padding:0 24px 64px;scroll-margin-top:126px}
+.navy-gallery{background:var(--navy-bg);max-width:1200px;margin:0 auto;padding:0 24px 64px;scroll-margin-top:126px}
 .navy-gallery h2{font-size:28px;margin:0 0 18px;color:var(--navy-text)}
 .navy-gallery h3{color:var(--navy-gold);font-size:14px;margin:25px 0 10px;line-height:1.4}
 .navy-gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
